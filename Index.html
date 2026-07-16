@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zakah - Donate to Help Ronaldo</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#16a34a,#14532d);
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+}
+
+.card{
+background:white;
+max-width:700px;
+width:100%;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 20px 50px rgba(0,0,0,.3);
+animation:pop .6s;
+}
+
+@keyframes pop{
+from{transform:scale(.8);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+
+.header{
+background:#16a34a;
+color:white;
+padding:25px;
+text-align:center;
+}
+
+.header h1{
+font-size:42px;
+}
+
+.header p{
+margin-top:10px;
+font-size:20px;
+font-weight:bold;
+}
+
+img{
+width:100%;
+display:block;
+}
+
+.content{
+padding:25px;
+}
+
+.money{
+font-size:35px;
+font-weight:bold;
+color:#16a34a;
+}
+
+.goal{
+color:gray;
+margin-top:5px;
+}
+
+.progress{
+height:22px;
+background:#ddd;
+border-radius:20px;
+overflow:hidden;
+margin:20px 0;
+}
+
+.bar{
+width:99.8%;
+height:100%;
+background:#16a34a;
+animation:load 2s;
+}
+
+@keyframes load{
+from{width:0;}
+}
+
+.stats{
+display:flex;
+justify-content:space-between;
+margin-bottom:25px;
+font-weight:bold;
+}
+
+button{
+width:100%;
+padding:18px;
+border:none;
+border-radius:12px;
+font-size:20px;
+cursor:pointer;
+margin:8px 0;
+transition:.2s;
+}
+
+.donate{
+background:#16a34a;
+color:white;
+}
+
+.donate:hover{
+transform:scale(1.03);
+}
+
+.fake{
+background:#f3f3f3;
+}
+
+.fake:hover{
+background:#ddd;
+}
+
+#message{
+display:none;
+margin-top:20px;
+padding:20px;
+background:#dcfce7;
+border-radius:12px;
+font-size:22px;
+font-weight:bold;
+text-align:center;
+animation:pop .4s;
+}
+
+.footer{
+text-align:center;
+padding:20px;
+color:gray;
+font-size:14px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+<div class="header">
+<h1>Zakah</h1>
+<p>Donate to help Ronaldo buy the next World Cup 🏆</p>
+</div>
+
+<img src="ronaldo.jpg">
+
+<div class="content">
+
+<div class="money">
+$999,999,999
+</div>
+
+<div class="goal">
+raised of $1,000 goal
+</div>
+
+<div class="progress">
+<div class="bar"></div>
+</div>
+
+<div class="stats">
+<span>❤️ 7.2M supporters</span>
+<span>99999999% funded</span>
+</div>
+
+<button class="fake">$5</button>
+<button class="fake">$25</button>
+<button class="fake">$100</button>
+<button class="fake">$500</button>
+
+<button class="donate" onclick="donate()">
+💚 Donate Now
+</button>
+
+<div id="message">
+😂 GOT YOU!!
+
+Ronaldo definitely doesn't need your zakah.
+
+Thanks for trying though. ❤️
+</div>
+
+</div>
+
+<div class="footer">
+100% Fake • Made for laughs 😂
+</div>
+
+</div>
+
+<script>
+
+function donate(){
+
+let msg=document.getElementById("message");
+
+msg.style.display="block";
+
+window.scrollTo({
+top:document.body.scrollHeight,
+behavior:"smooth"
+});
+
+document.querySelector(".money").innerHTML="$1,000,000,000";
+
+confetti();
+
+}
+
+function confetti(){
+
+for(let i=0;i<100;i++){
+
+let c=document.createElement("div");
+
+c.innerHTML="💸";
+
+c.style.position="fixed";
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.top="-20px";
+
+c.style.fontSize=(20+Math.random()*20)+"px";
+
+c.style.transition="4s linear";
+
+document.body.appendChild(c);
+
+setTimeout(()=>{
+c.style.top="110vh";
+},50);
+
+setTimeout(()=>{
+c.remove();
+},4000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
